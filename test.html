@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airbnb</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Animation pour la mod-pill */
+    @keyframes pillScroll {
+      0% {
+        width: 800px;
+        top: 150px;
+      }
+      100% {
+        width: 500px;
+        top: 20px;
+      }
+    }
+
+    .mod-pill {
+      position: fixed; 
+      animation-name: pillScroll;
+      animation-timeline: scroll();
+      animation-range: 0px 200px; /* la transition se fait sur 200px de scroll */
+    }
+
+    /* Texte qui change */
+    .pill-text::after {
+      content: "Rechercher une destination";
+      display: block;
+    }
+    .mod-pill {
+      animation-timeline: scroll();
+    }
+    .mod-pill {
+      view-timeline-name: --scroll-p;
+    }
+    @keyframes textChange {
+      0% { content: "Rechercher une destination"; }
+      100% { content: "Où aller ?"; }
+    }
+  </style>
+</head>
+<body class="w-full bg-[#ffffff]">
+
+  <!-- Conteneur principal -->
+  <div class="w-full h-[2000px] bg-gradient-to-b from-[#FFFFFF] via-[#FDFDFD] to-[#f7f6f7] px-8 py-4 flex flex-col items-center">
+
+    <!-- Barre de recherche -->
+    <div class="w-full flex justify-center mt-4">
+      <div class="mod-pill inline-flex bg-white rounded-[32px] shadow-lg">
+        
+        <!-- Destination -->
+        <div class="destination bg-white w-[278px] h-[66px] py-[15px] px-[32px] hover:bg-[#EBEBEB] rounded-[32px] transition-colors duration-200 relative">
+          <div class="pb-[2px] font-medium text-[14px]">Destination</div>
+          <button class="pill-text text-[#6A6A6A] font-medium text-[14px] h-[18px] truncate cursor-pointer"></button>
+        </div>
+
+        <!-- Arrivée -->
+        <div class="destination bg-white w-[139px] h-[66px] rounded-[32px] py-[15px] px-[32px] cursor-pointer hover:bg-[#EBEBEB] transition-colors duration-200 relative">
+          <div class="pb-[2px] font-medium text-[14px]">Arrivée</div>
+          <div class="text-[#6A6A6A] truncate">Quand ?</div>
+        </div>
+
+        <!-- Départ -->
+        <div class="destination bg-white w-[139px] h-[66px] py-[15px] px-[32px] rounded-[32px] cursor-pointer hover:bg-[#EBEBEB] transition-colors duration-200 relative">
+          <div class="pb-[2px] font-medium text-[14px]">Départ</div>
+          <div class="text-[#6A6A6A] truncate">Quand ?</div>
+        </div>
+
+        <!-- Voyageurs -->
+        <div class="destination bg-white w-[278px] h-[66px] py-[15px] pl-[32px] pr-[10px] cursor-pointer hover:bg-[#EBEBEB] rounded-[32px] transition-colors duration-200 flex items-start justify-between">
+            <div class="flex flex-col">
+                <div class="pb-[2px] font-medium text-[14px] truncate">Voyageurs</div>
+                <div class="text-[#6A6A6A] truncate">Ajouter des voyageurs</div>
+            </div>
+            <button class="bg-[#ff385c] w-[48px] h-[48px] rounded-full flex items-center justify-center self-center">
+              <img src="assets/icons/search.svg" class="w-[30px] h-[30px]" alt="Search">
+            </button>
+      </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

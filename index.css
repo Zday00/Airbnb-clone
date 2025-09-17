@@ -1,0 +1,9 @@
+body {
+  font-family: "AirbnbCereal-Regular", sans-serif;
+}
+
+@font-face {
+  font-family: "AirbnbCereal-Regular";
+  src: url("assets/fonts/Airbnb Cereal-fontiko/AirbnbCereal_W_Bk.otf")
+    format("opentype");
+}
